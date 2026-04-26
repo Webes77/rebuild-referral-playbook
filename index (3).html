@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebuild Relief — The Referral Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #2D3E50; --teal: #2AACB8; --teal-mid: #22919B;
+      --bg: #FAF9F5; --white: #FFFFFF;
+      --border: rgba(45,62,80,0.08); --text: #2D3E50;
+      --text-muted: rgba(45,62,80,0.55);
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    .top-nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; padding: 0 32px; height: 52px; border-bottom: 2px solid var(--teal); }
+    .top-nav .logo { font-family: var(--font-serif); font-size: 14px; color: var(--white); letter-spacing: 0.04em; margin-right: 32px; white-space: nowrap; opacity: 0.9; flex-shrink: 0; }
+    .top-nav .logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 2px; list-style: none; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .nav-links a { display: block; padding: 6px 12px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6); text-decoration: none; border-radius: 4px; letter-spacing: 0.02em; transition: color 0.15s, background 0.15s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+
+    /* HERO */
+    .hero { background: var(--navy); padding: 72px 80px 64px; position: relative; overflow: hidden; }
+    .hero::after { content: 'RR'; position: absolute; right: -20px; bottom: -30px; font-family: var(--font-serif); font-size: 260px; color: rgba(42,172,184,0.05); line-height: 1; pointer-events: none; user-select: none; }
+    .hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; position: relative; z-index: 1; }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(36px,5vw,64px); color: var(--white); line-height: 1.1; font-weight: 400; margin-bottom: 20px; position: relative; z-index: 1; max-width: 560px; }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.55); max-width: 480px; line-height: 1.7; position: relative; z-index: 1; margin-bottom: 40px; }
+    .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; }
+    .hero-meta div { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero-meta div span { display: block; font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 500; letter-spacing: 0; text-transform: none; margin-top: 3px; }
+
+    /* INTRO */
+    .intro-band { background: var(--white); padding: 48px 80px; border-bottom: 1px solid var(--border); }
+    .intro-band p { font-size: 16px; line-height: 1.8; color: rgba(45,62,80,0.8); max-width: 640px; }
+    .intro-band p + p { margin-top: 16px; }
+
+    /* SECTION HEADER */
+    .section-header { background: var(--navy); padding: 52px 80px 44px; position: relative; overflow: hidden; }
+    .section-header::before { content: attr(data-bg); position: absolute; left: 32px; top: -16px; font-family: var(--font-serif); font-size: 180px; color: rgba(42,172,184,0.08); line-height: 1; pointer-events: none; user-select: none; }
+    .section-header-inner { position: relative; z-index: 1; }
+    .section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+    .section-header h2 { font-family: var(--font-serif); font-size: clamp(22px,3.5vw,34px); color: var(--white); font-weight: 400; line-height: 1.2; margin-bottom: 10px; }
+    .section-header p { font-size: 14px; color: rgba(255,255,255,0.45); max-width: 480px; line-height: 1.65; }
+
+    /* ENTRIES */
+    .entries { background: var(--white); }
+    .entry { padding: 48px 80px; border-bottom: 1px solid var(--border); }
+    .entry:hover { background: rgba(42,172,184,0.012); }
+    .entry-label { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; border: 1px solid currentColor; margin-bottom: 14px; opacity: 0.75; }
+    .label-field { color: #2D7A40; } .label-inhouse { color: #2D6090; } .label-both { color: var(--teal-mid); }
+    .entry h3 { font-family: var(--font-serif); font-size: 24px; color: var(--navy); font-weight: 400; line-height: 1.25; margin-bottom: 16px; }
+    .entry-concept { font-size: 15px; line-height: 1.75; color: var(--text); margin-bottom: 24px; max-width: 680px; }
+
+    /* CALLOUT */
+    .callout { background: rgba(42,172,184,0.06); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; padding: 18px 22px; margin-bottom: 24px; }
+    .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .callout p { font-size: 14px; line-height: 1.7; color: var(--navy); margin-bottom: 8px; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout em { font-style: normal; font-weight: 600; color: var(--navy); }
+
+    /* ANCHOR BOX */
+    .anchor-box { background: var(--navy); border-radius: 8px; padding: 28px 32px; margin-bottom: 24px; max-width: 640px; }
+    .anchor-box .anchor-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+    .anchor-box p { font-size: 16px; line-height: 1.7; color: var(--white); font-style: italic; }
+
+    /* SCRIPT BOX */
+    .script-block { background: var(--bg); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; padding: 18px 22px; margin: 16px 0; }
+    .script-block .script-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; opacity: 0.6; }
+    .script-block p { font-size: 15px; line-height: 1.7; color: var(--navy); font-style: italic; }
+
+    /* DEEP DIVE */
+    .deep-dive-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 8px 0 4px; background: none; border: none; font-family: var(--font-sans); user-select: none; transition: color 0.15s; }
+    .deep-dive-toggle:hover { color: var(--teal); }
+    .deep-dive-toggle svg { transition: transform 0.2s; flex-shrink: 0; }
+    .deep-dive-toggle.open svg { transform: rotate(180deg); }
+    .deep-dive-content { display: none; padding-top: 20px; max-width: 680px; }
+    .deep-dive-content.open { display: block; }
+    .deep-dive-content p { font-size: 15px; line-height: 1.78; color: rgba(45,62,80,0.82); margin-bottom: 16px; }
+    .deep-dive-content p:last-child { margin-bottom: 0; }
+
+    /* ENTRY SUBHEAD */
+    .entry-subhead { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin: 22px 0 10px; }
+
+    /* LIST */
+    .entry-list { list-style: none; margin: 10px 0 18px; padding: 0; }
+    .entry-list li { font-size: 15px; line-height: 1.65; color: rgba(45,62,80,0.82); padding: 5px 0 5px 22px; position: relative; border-bottom: 1px solid var(--border); }
+    .entry-list li:last-child { border-bottom: none; }
+    .entry-list li::before { content: '—'; position: absolute; left: 0; color: var(--teal); font-weight: 300; }
+
+    /* BLOCKER TABLE */
+    .blocker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 20px 0; }
+    .blocker-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; }
+    .blocker-card .blocker-q { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+    .blocker-card .blocker-a { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* DRIVER CARDS */
+    .driver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 20px 0; }
+    .driver-card { background: rgba(42,172,184,0.05); border: 1px solid rgba(42,172,184,0.15); border-radius: 6px; padding: 18px 20px; }
+    .driver-card .driver-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 8px; }
+    .driver-card p { font-size: 13px; color: rgba(45,62,80,0.75); line-height: 1.6; }
+
+    /* MATHS */
+    .maths-block { background: var(--navy); border-radius: 8px; padding: 32px 36px; margin: 20px 0; max-width: 520px; }
+    .maths-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .maths-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .maths-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .maths-value { font-family: var(--font-serif); font-size: 22px; color: var(--teal); line-height: 1; }
+    .maths-note { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 16px; line-height: 1.6; }
+
+    /* STEPS */
+    .steps { counter-reset: steps; margin: 20px 0; }
+    .step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: start; }
+    .step:last-child { border-bottom: none; }
+    .step-num { font-family: var(--font-serif); font-size: 32px; color: var(--teal); line-height: 1; padding-top: 2px; opacity: 0.7; }
+    .step-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .step-body p { font-size: 14px; line-height: 1.65; color: rgba(45,62,80,0.75); }
+
+    /* COMPARE */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+    .compare-card { border-radius: 6px; padding: 20px; }
+    .compare-card.field { background: rgba(42,172,184,0.06); border: 1px solid rgba(42,172,184,0.15); }
+    .compare-card.inhouse { background: rgba(45,62,80,0.04); border: 1px solid var(--border); }
+    .compare-card .compare-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    .compare-card.field .compare-title { color: var(--teal-mid); }
+    .compare-card.inhouse .compare-title { color: var(--navy); }
+    .compare-card p { font-size: 13px; line-height: 1.65; color: rgba(45,62,80,0.75); margin-bottom: 10px; }
+    .compare-card p:last-child { margin-bottom: 0; }
+
+    /* CONTACT TABLE */
+    .contact-table { width: 100%; border-collapse: collapse; margin: 20px 0; max-width: 680px; }
+    .contact-table th { background: var(--navy); color: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; text-align: left; }
+    .contact-table td { padding: 12px 16px; font-size: 14px; color: rgba(45,62,80,0.82); border-bottom: 1px solid var(--border); line-height: 1.6; vertical-align: top; }
+    .contact-table td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+    .contact-table tr:last-child td { border-bottom: none; }
+    .contact-table em { font-style: italic; color: var(--teal-mid); }
+
+    /* CHEAT SHEET */
+    .cheat-sheet { background: var(--navy); border-radius: 10px; padding: 36px 40px; margin: 24px 0; max-width: 680px; }
+    .cheat-sheet-title { font-family: var(--font-serif); font-size: 22px; color: var(--white); margin-bottom: 6px; }
+    .cheat-sheet-sub { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 28px; }
+    .cheat-row { margin-bottom: 20px; }
+    .cheat-row:last-child { margin-bottom: 0; }
+    .cheat-row-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .cheat-row-content { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8); font-style: italic; }
+    .cheat-row-content strong { font-style: normal; color: var(--white); font-weight: 600; display: block; margin-bottom: 2px; }
+    .cheat-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px 0; }
+
+    /* CROSS REF */
+    .cross-ref { display: inline-block; margin-top: 18px; font-size: 12px; color: var(--teal); font-weight: 500; letter-spacing: 0.03em; font-style: italic; }
+
+    strong { font-weight: 600; color: var(--navy); }
+
+    /* FOOTER */
+    .footer { background: var(--navy); padding: 40px 80px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { font-family: var(--font-serif); font-size: 15px; color: rgba(255,255,255,0.45); }
+    .footer-left strong { display: block; font-size: 17px; color: var(--white); font-weight: 400; margin-bottom: 2px; }
+    .footer-right { font-size: 12px; color: rgba(255,255,255,0.28); text-align: right; line-height: 1.6; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { padding: 48px 24px 40px; }
+      .intro-band { padding: 36px 24px; }
+      .section-header { padding: 40px 24px 32px; }
+      .entry { padding: 36px 24px; }
+      .blocker-grid, .driver-grid { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .maths-block { padding: 24px 20px; }
+      .cheat-sheet { padding: 28px 24px; }
+      .footer { flex-direction: column; gap: 16px; padding: 32px 24px; text-align: center; }
+      .footer-right { text-align: center; }
+      .top-nav { padding: 0 16px; }
+      .contact-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="logo">Rebuild <span>Relief</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Do It</a></li>
+    <li><a href="#not-asking">Not Asking</a></li>
+    <li><a href="#homeowners">Homeowners</a></li>
+    <li><a href="#anchor">Anchor</a></li>
+    <li><a href="#when">When</a></li>
+    <li><a href="#basic">Basic Ask</a></li>
+    <li><a href="#no">Handling No</a></li>
+    <li><a href="#advanced">Advanced</a></li>
+    <li><a href="#field">Field</a></li>
+    <li><a href="#inhouse">In-House</a></li>
+    <li><a href="#town">Work the Town</a></li>
+    <li><a href="#system">The System</a></li>
+    <li><a href="#cheat">Cheat Sheet</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-tag">Rebuild Relief — Training Series</div>
+  <h1>The Referral Playbook</h1>
+  <p class="hero-sub">How to ask, when to ask, and why most people don't. A practical guide for field reps and the in-house team.</p>
+  <div class="hero-meta">
+    <div>Author <span>James Wheable, Magnum AI</span></div>
+    <div>Audience <span>Field Reps &amp; In-House Team</span></div>
+    <div>Version <span>2 — 2026</span></div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<div class="intro-band">
+  <p>Referrals are not a bonus. They are part of the job — as much as knocking doors, running inspections, and closing the engagement. Every signed job has a network sitting behind it. Most of the time, nobody asks.</p>
+  <p>This guide covers why referrals matter, why people hesitate to ask for them, why homeowners say yes when asked properly, and what the ask actually looks like — basic and advanced. Read it once. Use it every time.</p>
+</div>
+
+<!-- SECTION 01: WHY DO IT -->
+<div id="why">
+  <div class="section-header" data-bg="1">
+    <div class="section-header-inner">
+      <div class="section-num">Section 01</div>
+      <h2>Why Do It</h2>
+      <p>The opportunity most reps walk away from every single day.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>The Easiest Close You Never Make</h3>
+      <p class="entry-concept">By the time a homeowner signs the engagement, you have done all the hard work. You knocked the door. You got on the roof. You built enough trust that they handed over their insurance details. At that moment, you have something no cold door will ever give you — a person who already believes you. The referral ask costs you thirty seconds. Most reps don't take it.</p>
+      <div class="callout">
+        <div class="callout-label">The Number</div>
+        <p>Warm referral leads convert at <em>three to five times</em> the rate of a cold door. Every signed job that ends without a referral attempt is a compounding opportunity left behind.</p>
+      </div>
+      <div class="maths-block">
+        <div class="maths-row"><span class="maths-label">Inspections per week</span><span class="maths-value">10</span></div>
+        <div class="maths-row"><span class="maths-label">Ask every time — 3 say yes</span><span class="maths-value">3 referrals</span></div>
+        <div class="maths-row"><span class="maths-label">Warm leads per month</span><span class="maths-value">12+</span></div>
+        <div class="maths-row"><span class="maths-label">Conversion vs cold door</span><span class="maths-value">3–5×</span></div>
+        <p class="maths-note">Not asking isn't neutral. It has a number attached to it every single week.</p>
+      </div>
+      <button class="deep-dive-toggle" onclick="toggleDeepDive(this)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        More on this
+      </button>
+      <div class="deep-dive-content">
+        <p>The referral ask sits at the end of the sales process for a reason. That is when trust is at its peak. There is no better moment in the entire interaction to make a second, smaller ask.</p>
+        <p>The referral is also the only part of the sales process that compounds. One signed job produces referrals. Those referrals produce more signed jobs, which produce more referrals. A rep who asks consistently is building a pipeline that grows on its own. A rep who never asks is starting from scratch every single day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 02: WHY YOU'RE NOT ASKING -->
+<div id="not-asking">
+  <div class="section-header" data-bg="2">
+    <div class="section-header-inner">
+      <div class="section-num">Section 02</div>
+      <h2>Why You're Not Asking</h2>
+      <p>The reasons most reps give — and what's actually going on.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>The Voice That Talks You Out of It</h3>
+      <p class="entry-concept">Most reps know they should ask for referrals. They don't. It's the same hesitation that shows up at the close — the moment just before the ask where something in the head says not now, or not this person, or it won't work anyway. The reasons sound logical. They aren't.</p>
+      <div class="blocker-grid">
+        <div class="blocker-card"><div class="blocker-q">"If they wanted to refer me, they would have."</div><div class="blocker-a">People don't spontaneously refer unless the behaviour feels normal and expected. When you ask, it becomes normal. When you don't, it doesn't happen.</div></div>
+        <div class="blocker-card"><div class="blocker-q">"I don't want to look pushy."</div><div class="blocker-a">Research consistently shows the person asking feels the awkwardness far more than the person being asked. The homeowner barely registers it. The rep feels it ten times more intensely than it lands.</div></div>
+        <div class="blocker-card"><div class="blocker-q">"The timing never feels right."</div><div class="blocker-a">The timing will never feel perfect without a process. A process removes the feeling from the equation and replaces it with a trigger — a specific moment where the ask always happens.</div></div>
+        <div class="blocker-card"><div class="blocker-q">"I haven't earned it yet."</div><div class="blocker-a">The homeowner just signed. Trust is at its highest point in the entire interaction. That is the earned moment. Waiting for a better one means waiting for a moment that doesn't come.</div></div>
+        <div class="blocker-card"><div class="blocker-q">"They're too stressed."</div><div class="blocker-a">People who have just had a stressful situation resolved want to help others avoid the same thing. The relief is the reason to ask — not a reason to wait.</div></div>
+        <div class="blocker-card"><div class="blocker-q">"I don't know who to ask."</div><div class="blocker-a">Every signed customer has a network. Neighbours, family, colleagues, friends. The rep's job is to prompt the categories — not wait for the customer to volunteer names unprompted.</div></div>
+      </div>
+      <button class="deep-dive-toggle" onclick="toggleDeepDive(this)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        More on this
+      </button>
+      <div class="deep-dive-content">
+        <p>The hesitation before a referral ask is structurally identical to the hesitation before a close. Same internal voice. Same manufactured reasons. Same pattern of avoidance dressed up as logic.</p>
+        <p>Reps who ask consistently report that the discomfort disappears quickly. The first few times feel awkward. By the tenth time, it's part of how they do the job. Volume burns off hesitation faster than any amount of thinking about it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03: WHY HOMEOWNERS SAY YES -->
+<div id="homeowners">
+  <div class="section-header" data-bg="3">
+    <div class="section-header-inner">
+      <div class="section-num">Section 03</div>
+      <h2>Why Homeowners Say Yes</h2>
+      <p>It's not the voucher. Here's what's actually driving it.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>What's Going On When Someone Refers</h3>
+      <p class="entry-concept">Homeowners don't refer because they've been incentivised. They refer because it feels good, it feels right, and it helps someone they care about. Understanding what's driving the yes changes how you frame the ask — and how often you get it.</p>
+      <div class="driver-grid">
+        <div class="driver-card"><div class="driver-title">They want to help someone they know</div><p>Most people, after going through a claim process, immediately think of a neighbour or family member in the same situation. The referral is an act of looking after someone — not a favour to the rep.</p></div>
+        <div class="driver-card"><div class="driver-title">They want to look good</div><p>Recommending a company that does a great job is an identity statement. "I found the right people." People refer to stay consistent with how they see themselves — connected, knowledgeable, helpful.</p></div>
+        <div class="driver-card"><div class="driver-title">They want to return the help</div><p>When someone has helped them through a stressful situation, people feel a natural pull to give something back. Referring is the easiest way to do that.</p></div>
+        <div class="driver-card"><div class="driver-title">They want to spare their neighbour the same stress</div><p>Storm damage and insurance claims are confusing and overwhelming. A customer who has had that burden lifted wants to make sure their neighbour doesn't have to carry it alone.</p></div>
+        <div class="driver-card"><div class="driver-title">Giving advice restores control</div><p>People who have just been through a stressful experience often feel helpless. Recommending someone gives back a sense of competence and agency. They become the helpful one.</p></div>
+        <div class="driver-card"><div class="driver-title">The $200 voucher is the nudge</div><p>The customer incentive — paid when the referred claim lodges — confirms the exchange feels fair. It's not the reason they refer. It removes the last hesitation after the other reasons have already done the work.</p></div>
+      </div>
+      <button class="deep-dive-toggle" onclick="toggleDeepDive(this)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        More on this
+      </button>
+      <div class="deep-dive-content">
+        <p>The instinct most reps have is to lead with the voucher — because it feels like the concrete, tangible reason to refer. It isn't. The voucher is confirmation that the exchange is fair. The real drivers are emotional and social, and they're already present in any homeowner who has had a good experience.</p>
+        <p>The strongest referrals come from customers who have been through the most stress — because their relief is real, their gratitude is genuine, and their desire to pass on the help is strongest.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 04: THE EMOTIONAL ANCHOR -->
+<div id="anchor">
+  <div class="section-header" data-bg="4">
+    <div class="section-header-inner">
+      <div class="section-num">Section 04</div>
+      <h2>The Emotional Anchor</h2>
+      <p>One sentence that changes how often you get a yes.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>Remind Them Where They Started</h3>
+      <p class="entry-concept">Before asking for a referral, one sentence can double how often you get one. It's not a technique — it's a reminder. The homeowner's relief has a short half-life. By the time you finish the paperwork and pack up, the stress they felt before you arrived is already fading. Most reps ask for a referral after the moment has cooled. The rep who re-activates the feeling before asking gets a completely different response.</p>
+      <div class="anchor-box">
+        <div class="anchor-label">The Line — Use It Every Time</div>
+        <p>"Think about where you were when I first knocked — you had no idea if the damage was even covered, or who to call. That's exactly where your neighbour is right now."</p>
+      </div>
+      <p class="entry-concept">That one sentence does three things. It reminds the homeowner of the stress they felt before you arrived. It puts their neighbour in that same position. And it frames the referral as an act of rescue — not a sales favour.</p>
+      <p class="entry-concept">You are not asking them to do you a favour. You are asking them to do for someone they know what you just did for them. That is a fundamentally different ask, and it lands completely differently.</p>
+      <div class="callout">
+        <div class="callout-label">When to Use It</div>
+        <p>Use the anchor <em>before</em> every referral ask — basic or advanced. It reactivates the emotion and changes the frame of everything that follows.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 05: WHEN TO ASK -->
+<div id="when">
+  <div class="section-header" data-bg="5">
+    <div class="section-header-inner">
+      <div class="section-num">Section 05</div>
+      <h2>When To Ask</h2>
+      <p>Timing determines everything. The moment matters more than the words.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>The Relief Moment</h3>
+      <p class="entry-concept">There is a specific moment in every successful interaction where the homeowner's stress drops and the result lands. They exhale. They say "that's great" or "fantastic, thank you." That is the window. Ask before it and the emotion isn't there yet. Ask too long after it and the moment has closed.</p>
+      <div class="callout">
+        <div class="callout-label">The Trigger</div>
+        <p>The ask goes in <em>immediately after</em> the relief lands — not at the end of paperwork, not during confusion, not while the homeowner is still processing. After the exhale. After the yes. That's the moment.</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card field">
+          <div class="compare-title">Field Rep</div>
+          <p>After the engagement letter is signed and the homeowner has confirmed they're happy to proceed. Not while you're packing up. Not from the footpath. While you're still in the conversation.</p>
+          <p>Some reps pre-frame it before going up on the roof — "when I come down, I'm going to ask you something" — so the homeowner has already started thinking. Both approaches work.</p>
+          <p><strong>Note:</strong> For homeowners who took time to warm up, a second window opens when the inspection confirms damage and the claim path becomes clear. Be ready to ask again at that moment.</p>
+        </div>
+        <div class="compare-card inhouse">
+          <div class="compare-title">In-House Team</div>
+          <p>After a successful resolution — a dispute resolved, a confusion cleared, a milestone confirmed, or when a customer says "oh, that's a relief." Those expressions are referral windows and most calls let them pass.</p>
+          <p>Not at the beginning of the call during qualification. Not while the customer is still unclear. After clarity. After relief. That's the moment.</p>
+        </div>
+      </div>
+      <button class="deep-dive-toggle" onclick="toggleDeepDive(this)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        More on this
+      </button>
+      <div class="deep-dive-content">
+        <p>Timing is the single biggest variable in referral conversion. The same words asked at the wrong moment produce almost nothing. Asked at the right moment, they produce names without resistance.</p>
+        <p>The worst time to ask is during confusion. A homeowner who doesn't fully understand the process, or who still has unresolved concerns, is in a self-protective frame. Resolve the confusion first. The referral comes after trust is complete — not before.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 06: THE BASIC ASK -->
+<div id="basic">
+  <div class="section-header" data-bg="6">
+    <div class="section-header-inner">
+      <div class="section-num">Section 06</div>
+      <h2>The Basic Ask</h2>
+      <p>The floor. The minimum. Every time, without exception.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>Start Here</h3>
+      <p class="entry-concept">The basic ask is a single question, delivered naturally as part of closing the conversation. No build-up, no system, no ceremony. It is the floor — the minimum a rep should be doing every single time a job goes well. The advanced system in Section 08 is the default. The basic ask is the fallback for time-pressured situations.</p>
+      <div class="script-block">
+        <div class="script-label">Field — At the Door</div>
+        <p>"Before I head off — picture the houses either side of you and across the road. Which of those roofs got hit by the same storm yours did?"</p>
+      </div>
+      <div class="script-block">
+        <div class="script-label">In-House — On the Call</div>
+        <p>"While I've got you — is there anyone you know who's been through the same thing and might not have had anyone look into it?"</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why the Field Version Works</div>
+        <p>It's visual and specific — it forces the homeowner to mentally walk their street, which surfaces names that a category prompt never would. <em>Concrete and visual beats abstract every time.</em></p>
+      </div>
+      <p class="entry-concept">Ask the question. Stop. Let the homeowner think. The pause is doing the work. Filling it with more words signals discomfort — and the homeowner will feel it. One common mistake: asking in a way that expects a no. "You wouldn't happen to know anyone, would you?" is a no-oriented question. Ask directly, with the same tone you'd use for any other part of the close.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 07: WHEN THEY SAY NO -->
+<div id="no">
+  <div class="section-header" data-bg="7">
+    <div class="section-header-inner">
+      <div class="section-num">Section 07</div>
+      <h2>When They Say No or Nothing</h2>
+      <p>The response most reps don't have.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>A No Is Not a Closed Door</h3>
+      <p class="entry-concept">A "no" to the referral ask is not the end of the conversation. It is a prompt for one more move. Most reps treat silence or "I can't think of anyone" as a closed door. It isn't. It means the homeowner hasn't been given enough of a prompt to surface a name.</p>
+      <div class="script-block">
+        <div class="script-label">When They Say "I Can't Think of Anyone"</div>
+        <p>"No worries at all — it doesn't have to be right now. Think about the street over the next day or two. If anyone comes to mind, here's my card. A text is fine."</p>
+      </div>
+      <div class="script-block">
+        <div class="script-label">When They Say "I'll Ask Around and Let You Know"</div>
+        <p>"Perfect — I'll give you a call tomorrow afternoon, just to follow up. If you've thought of someone by then, great. If not, no pressure."</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">The Critical Move</div>
+        <p>"I'll ask around and let you know" is the most common soft yes in referral conversations — and it <em>dies without a specific next step locked in on the spot.</em> The rep who leaves it open will never hear back. The rep who books the follow-up call before leaving keeps it alive.</p>
+      </div>
+      <p class="entry-concept">Never treat a soft yes as a closed yes. The referral isn't real until names are on paper and contact is booked.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08: THE ADVANCED SYSTEM -->
+<div id="advanced">
+  <div class="section-header" data-bg="8">
+    <div class="section-header-inner">
+      <div class="section-num">Section 08</div>
+      <h2>The Advanced System</h2>
+      <p>Five steps. The standard — not the exception.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>Five Steps That Change the Number</h3>
+      <p class="entry-concept">The advanced system is not a different ask — it's a sequence that lowers guard, reduces resistance, and makes it easy for the homeowner to say yes. The five steps work together. Skip one and the sequence loses its shape. This is the standard approach. The basic ask in Section 06 is the fallback.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Anchor First</div>
+            <p>Before asking for names, use the emotional anchor from Section 04. One sentence that reminds the homeowner how they felt before you arrived and puts their neighbour in that same position. This changes the frame of the entire ask that follows.</p>
+            <div class="script-block" style="margin-top:12px;">
+              <div class="script-label">The Line</div>
+              <p>"Think about where you were when I first knocked — you had no idea if the damage was even covered, or who to call. That's exactly where your neighbour is right now."</p>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Disarm the Transaction</div>
+            <p>Break the pattern before the ask. Don't go straight into "do you know anyone." One light line that shifts the homeowner out of transaction mode and into a natural conversation.</p>
+            <div class="script-block" style="margin-top:12px;">
+              <div class="script-label">The Line</div>
+              <p>"Before I head off — I want to ask you something, and it's got nothing to do with your roof."</p>
+            </div>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Curiosity opens the door. The homeowner relaxes because the pressure they were expecting just dropped. Move straight into the ask from there.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Names, Not Numbers</div>
+            <p>Ask for names specifically — not phone numbers, not contact details. Asking for numbers puts the homeowner in the position of handing over someone else's privacy. A name costs almost nothing.</p>
+            <div class="script-block" style="margin-top:12px;">
+              <div class="script-label">The Line</div>
+              <p>"I need four names. Not numbers — just names."</p>
+            </div>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Prompt visually: picture the houses either side of you and across the road. Then: best mate, work colleague, partner's friend. Give them the buckets. They fill them.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Explain the Incentive Honestly</div>
+            <p>Tell the homeowner exactly what's in it for them — and be straight about how it works. If someone they refer gets their roof inspected, damage is found, and the claim lodges — the homeowner gets a $200 gift voucher. Clear and simple. Don't promise what isn't there.</p>
+            <div class="script-block" style="margin-top:12px;">
+              <div class="script-label">The Line</div>
+              <p>"If anyone you mention ends up going through a claim with us, we'll send you a $200 gift voucher as a thank you. It goes out once the claim lodges — simple as that."</p>
+            </div>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">The voucher confirms the exchange is fair. Be clear about how it works so the homeowner isn't confused later about when they'll receive it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Write It Live and Confirm the Follow-Up</div>
+            <p>The moment the first name is given, start writing. The homeowner sees it go down on paper and the commitment becomes real. Then close the loop with a specific next step — not a vague "I'll be in touch."</p>
+            <div class="script-block" style="margin-top:12px;">
+              <div class="script-label">The Line</div>
+              <p>"I'll give you a call tomorrow to let you know I've reached out. If they end up going through the process, we'll get that voucher sorted for you."</p>
+            </div>
+            <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">A deferred referral is not a dead one — but only if there's a follow-up locked in. The call the next day also triggers a near-term confirmation that the referral is being acted on.</p>
+          </div>
+        </div>
+      </div>
+      <button class="deep-dive-toggle" onclick="toggleDeepDive(this)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        More on this
+      </button>
+      <div class="deep-dive-content">
+        <p>The five steps work because each one addresses a specific reason people hesitate to give referrals. The anchor makes the ask feel meaningful. The disarm removes the transactional feel. Names instead of numbers removes the privacy concern. Being straight about the incentive removes confusion. Writing live and confirming follow-up removes the sense that the ask will be forgotten.</p>
+        <p>The strongest frame is always the same: the homeowner is not doing the rep a favour. They are helping someone they already know avoid the same stressful situation they just came through.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 09: FIELD REPS -->
+<div id="field">
+  <div class="section-header" data-bg="9">
+    <div class="section-header-inner">
+      <div class="section-num">Section 09</div>
+      <h2>Field Reps</h2>
+      <p>Where the moments are and how to use them.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>The Door Is Not the Only Place</h3>
+      <p class="entry-concept">The referral ask at the door — after a signed engagement — is the primary moment. But it's not the only one. Field reps are in communities, on streets, in the middle of affected areas. The whole environment is a referral ecosystem if you're thinking that way.</p>
+      <div class="callout">
+        <div class="callout-label">Primary Moment</div>
+        <p>Immediately after the engagement letter is signed. Trust is at its peak. The conversation is still warm. Ask before you pack up. <em>This is the moment.</em></p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>Neighbours visible on the street</strong> — if someone is outside while you're finishing up, that's a natural conversation. "We've just been next door — do you own or rent here?"</li>
+        <li><strong>Family members present during the inspection</strong> — they've heard the conversation. They understand the service. The ask is easier because they already have context.</li>
+        <li><strong>Pre-framing before going up on the roof</strong> — tell the homeowner before the inspection that you'll be asking for names when you come down. It normalises the ask before it happens.</li>
+        <li><strong>Adjacent trades on site</strong> — if there are other tradies working on the property, they know other homeowners. Brief conversation, leave a card, make the connection.</li>
+        <li><strong>Re-approach after no-signs</strong> — a homeowner who wasn't ready to sign on the first visit might be more open on a return visit, especially if a neighbour has now gone through the process.</li>
+      </ul>
+      <p class="entry-concept">The shift in thinking for field reps is from customer to network. The rep who thinks about the street, the neighbourhood, and the network behind every signed customer is operating at a fundamentally different level. Same hours in the field. Different output.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 10: IN-HOUSE -->
+<div id="inhouse">
+  <div class="section-header" data-bg="10">
+    <div class="section-header-inner">
+      <div class="section-num">Section 10</div>
+      <h2>In-House Team</h2>
+      <p>The referral moments sitting inside every call — and across the whole lifecycle.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-inhouse">In-House</span>
+      <h3>Service Calls Are Referral Opportunities</h3>
+      <p class="entry-concept">In-house calls feel transactional. Most of the time, they are. But inside every successful resolution is a moment where the customer's emotional state shifts — from stressed or confused to clear and relieved. That is the referral window. Most calls let it pass without recognition.</p>
+      <div class="callout">
+        <div class="callout-label">The Signals to Listen For</div>
+        <p>"Oh, that's a relief." — <em>That's the window.</em></p>
+        <p>"Great, so we're all sorted?" — <em>That's the window.</em></p>
+        <p>"I didn't realise it was that straightforward." — <em>That's the window.</em></p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>After a dispute is resolved</strong> — a customer who was frustrated and is now satisfied is in the highest-trust state of the entire relationship.</li>
+        <li><strong>After a key milestone is confirmed</strong> — when the customer hears their claim has progressed, their inspection is booked, or their paperwork is complete, there is a moment of positive emotion. Use it.</li>
+        <li><strong>After a confusion is cleared</strong> — customers who didn't understand the process and now do feel grateful for the clarity. That gratitude is a referral driver.</li>
+        <li><strong>Not during qualification</strong> — if the customer is still unclear about what Rebuild Relief does or where their claim is up to, sort the call first.</li>
+      </ul>
+      <div class="script-block">
+        <div class="script-label">On the Call — After Resolution</div>
+        <p>"Glad we could get that sorted for you. While I've got you — is there anyone you know who might be in the same situation? A lot of people don't realise they can get help with this."</p>
+      </div>
+      <div class="entry-subhead">Multiple Contacts — Use All of Them</div>
+      <p class="entry-concept">The in-house team has something field reps don't — multiple contacts with the same customer across weeks or months. Each contact point is a distinct referral opportunity with a different emotional driver.</p>
+      <table class="contact-table">
+        <thead><tr><th>Contact Point</th><th>The Ask</th></tr></thead>
+        <tbody>
+          <tr><td>After sign-up confirmation</td><td>Basic ask — who do they know in the same situation?</td></tr>
+          <tr><td>After inspection confirms damage</td><td><em>"Now that you know the damage is covered — is there anyone on your street you think might be in the same boat?"</em></td></tr>
+          <tr><td>After the claim lodges</td><td><em>"Great news on the claim. While you're in a good place — anyone come to mind who might need the same help?"</em></td></tr>
+        </tbody>
+      </table>
+      <p class="entry-concept">One ask across a three-month relationship leaves significant volume behind.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 11: WORK THE TOWN -->
+<div id="town">
+  <div class="section-header" data-bg="11">
+    <div class="section-header-inner">
+      <div class="section-num">Section 11</div>
+      <h2>Work the Town</h2>
+      <p>Referrals don't only come from the door you just knocked.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>The Sign on the Roof Is Already Selling</h3>
+      <p class="entry-concept">When Rebuild Relief's signage goes up on a property during works, every neighbour who walks or drives past sees it. The rep who knocks those doors while the job is live has the easiest opener they'll ever have — the sign did the work before they arrived.</p>
+      <div class="script-block">
+        <div class="script-label">At the Door — When a Job Is Live Nearby</div>
+        <p>"You've probably noticed we're doing some work next door — we've been checking properties on this street for hail damage while we're in the area. Do you own or rent?"</p>
+      </div>
+      <p class="entry-concept">No cold introduction needed. The sign established legitimacy before the rep opened their mouth. This is the highest-conversion door knock available — use it every time a job is live.</p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>Facebook Is Already Working — Get Deliberate About It</h3>
+      <p class="entry-concept">After a storm, local Facebook community groups light up. People post photos of damage, ask for recommendations, and look for advice. Rebuild Relief already gets found this way. The question is whether that's happening by accident or by design.</p>
+      <div class="callout">
+        <div class="callout-label">What Works</div>
+        <p>Being genuinely helpful in those community conversations — not selling, not spamming, just being <em>present and useful</em> — builds the reputation that generates inbound. One good comment in the right thread reaches the whole suburb.</p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>Find the local group</strong> — every town and suburb has one. Search "[suburb name] community" on Facebook. Join it before the storm season.</li>
+        <li><strong>Be helpful first</strong> — answer questions about the claims process, explain what hail damage looks like. Useful content gets shared. Sales content gets ignored.</li>
+        <li><strong>Post after a job</strong> — a photo of a completed roof replacement in the area, with the homeowner's permission, is the most powerful social proof available.</li>
+        <li><strong>Respond to damage posts</strong> — when someone posts about storm damage, a direct and helpful response positions the rep as the local expert. Not a pitch. A hand raised.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>Find the Local Connectors</h3>
+      <p class="entry-concept">Every town has people who talk to everyone. The hairdresser. The publican. The person who runs the school canteen. The coach of the local footy team. These people are not prospects — they are referral nodes. One conversation with a local connector reaches more people than a week of cold knocking.</p>
+      <div class="callout">
+        <div class="callout-label">How to Approach It</div>
+        <p>Don't pitch them. Brief them. Explain what Rebuild Relief does in two sentences, leave a couple of cards, and ask them to point people your way if it comes up. Most will say yes — they're the helpful ones by nature.</p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>The hairdresser or barber</strong> — sees half the town every week. Storm damage comes up constantly after a weather event.</li>
+        <li><strong>The local pub</strong> — particularly in regional towns. Reps stationed in an area for extended periods who become a regular, known face generate organic conversations without trying.</li>
+        <li><strong>Local real estate agents</strong> — they know every property owner in the suburb. A referral relationship with one agent is a pipeline.</li>
+        <li><strong>School or sporting clubs</strong> — committee members and coaches know every family in the area. Storm damage affects everyone equally.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>Trades on Site Are a Referral Network</h3>
+      <p class="entry-concept">Plumbers, electricians, guttering companies, and builders are already inside storm-affected homes. They are seeing the same damage the rep is looking for — sometimes before the rep gets there. A referral relationship with a local tradie is a pipeline that runs independently.</p>
+      <div class="script-block">
+        <div class="script-label">How to Start It</div>
+        <p>"We're working a lot of properties in this area at the moment — if you come across anyone dealing with hail damage on their roof who hasn't had it checked, we'd appreciate the mention. We'll do the same for you."</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>Re-Engage the Customers Already in the System</h3>
+      <p class="entry-concept">Rebuild Relief has completed over 3,200 jobs. Every one of those homeowners had a good enough experience to let the process run to completion. Many left five-star reviews and mentioned recommending Rebuild Relief to friends and family off their own bat. These are the warmest referral sources available — and most of them have never been formally asked.</p>
+      <div class="script-block">
+        <div class="script-label">The Re-Engagement Call</div>
+        <p>"Hi [name], it's [your name] from Rebuild Relief — we finished your roof back in [timeframe]. Just checking in to make sure everything's been holding up well. While I've got you — we're working in your area again at the moment. Is there anyone on your street or in your family who might be in the same situation you were in?"</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>The Rep Who Lives in the Town</h3>
+      <p class="entry-concept">For reps stationed in a regional area for weeks at a time, the referral system is not a technique — it's a presence. Every interaction outside of work hours is an opportunity. The gym. The café. The servo. The pub on a Friday night. Being a known, approachable local face in a small town is the most powerful referral generator available — and it costs nothing except showing up.</p>
+      <div class="callout">
+        <div class="callout-label">The Mindset Shift</div>
+        <p>Stop thinking about work hours and after hours as separate things. In a regional town during storm season, every conversation is a potential referral. The rep who is present, visible, and genuine will find that people bring it up themselves.</p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>Wear the gear</strong> — branded shirt at the servo, at the café, at the hardware store. Passive visibility in a small town compounds quickly.</li>
+        <li><strong>Have a brief answer ready</strong> — "We help homeowners get storm damage claims sorted — most people don't realise what they're entitled to." That's it. Let them ask more.</li>
+        <li><strong>Be the person who follows up</strong> — if someone mentions their roof in passing, take the detail. Call the next day. Most people forget. The rep who remembers stands out immediately.</li>
+        <li><strong>Leave cards everywhere</strong> — the local notice board, the café counter, the pub bar if the owner allows it.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 12: IT'S ALL THE SAME SYSTEM -->
+<div id="system">
+  <div class="section-header" data-bg="12">
+    <div class="section-header-inner">
+      <div class="section-num">Section 12</div>
+      <h2>It's All the Same System</h2>
+      <p>The referral ask is just the close, applied one step further.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-both">Field &amp; In-House</span>
+      <h3>Everything You Already Know Applies Here</h3>
+      <p class="entry-concept">Everything in referral generation is built on the same principles as the rest of the sales process. Tonality signals certainty. Timing determines whether the ask lands. Assumptive language removes hesitation. The close is still the close — just applied one step further than the signature.</p>
+      <div class="callout">
+        <div class="callout-label">The Connection</div>
+        <p>The referral ask is not a separate skill to learn. It is the same close, applied to a different moment. Every tool already in the kit — the assumptive approach, the disarm, reading the room, holding the pause — applies here exactly as it does at the door.</p>
+      </div>
+      <ul class="entry-list">
+        <li><strong>Tonality</strong> — ask with the same certainty you'd close with. Uncertainty in the voice signals the rep doesn't expect a yes.</li>
+        <li><strong>Timing</strong> — the referral ask follows the same emotional logic as the close. Ask too early and the trust isn't there. Ask at the right moment and the resistance is gone.</li>
+        <li><strong>Assumptive language</strong> — don't ask if they know anyone. Ask who on their street is in the same situation.</li>
+        <li><strong>Hold the pause</strong> — ask the question and stop. The silence is doing the work. Filling it signals discomfort.</li>
+        <li><strong>Follow up</strong> — a referral ask without a follow-up is a missed close. The same rep who would never walk away from an uncertain customer without a next step should never walk away from a referral conversation without one either.</li>
+      </ul>
+      <span class="cross-ref">See also: The Field Manual — A21 The Tritonal Close / A16 Objection Handling Sequence / B24 The Referral Sequence</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET -->
+<div id="cheat">
+  <div class="section-header" data-bg="★">
+    <div class="section-header-inner">
+      <div class="section-num">Quick Reference</div>
+      <h2>Field Cheat Sheet</h2>
+      <p>Cut this out. Keep it with you.</p>
+    </div>
+  </div>
+  <div class="entries">
+    <div class="entry">
+      <span class="entry-label label-field">Field</span>
+      <h3>The Sequence at a Glance</h3>
+      <div class="cheat-sheet">
+        <div class="cheat-sheet-title">Referral Ask — Field Rep</div>
+        <div class="cheat-sheet-sub">Version 2 — 2026</div>
+
+        <div class="cheat-row">
+          <div class="cheat-row-label">The Moment</div>
+          <div class="cheat-row-content"><strong>Right after they sign. While the conversation is still warm. Before you pack up.</strong></div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">Step 1 — Anchor</div>
+          <div class="cheat-row-content">"Think about where you were when I first knocked — no idea if it was covered, or who to call. That's exactly where your neighbour is right now."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">Step 2 — Disarm</div>
+          <div class="cheat-row-content">"Before I head off — I want to ask you something, and it's got nothing to do with your roof."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">Step 3 — The Ask</div>
+          <div class="cheat-row-content">"Picture the houses either side of you and across the road. Which of those roofs got hit by the same storm yours did?"<br><br>"I need four names. Not numbers — just names."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">Step 4 — The Incentive</div>
+          <div class="cheat-row-content">"If anyone you mention ends up going through a claim with us, we'll send you a $200 gift voucher once the claim lodges — simple as that."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">If They Say Nothing</div>
+          <div class="cheat-row-content">"No worries — think about it over the next day or two. Here's my card. A text is fine."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">If They Say "I'll Ask Around"</div>
+          <div class="cheat-row-content">"Perfect — I'll call you tomorrow afternoon. If you've thought of someone by then, great. If not, no pressure."</div>
+        </div>
+        <hr class="cheat-divider">
+        <div class="cheat-row">
+          <div class="cheat-row-label">Non-Negotiable</div>
+          <div class="cheat-row-content"><strong>Write the names down live. Book the follow-up call before you leave. Every time.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <strong>Rebuild Relief — The Referral Playbook</strong>
+    Built by Magnum AI for Rebuild Relief field and in-house teams
+  </div>
+  <div class="footer-right">
+    Version 2 — 2026<br>
+    James Wheable, Magnum AI<br>
+    magnumai.com.au
+  </div>
+</footer>
+
+<script>
+  function toggleDeepDive(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    content.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
